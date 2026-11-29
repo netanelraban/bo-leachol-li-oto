@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בוא לאכול לי אותו | דף הבית</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">בוא לאכול <span>לי אותו</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">דף הבית</a></li>
+                <li><a href="recipes.html">כל המתכונים</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>המתכונים הכי מושחתים ברשת</h1>
+            <p>חומרי גלם פשוטים, תוצאות שיגרמו לכם ללקק את האצבעות. נו, באים לאכול לי אותו?</p>
+            <a href="recipes.html" class="btn-primary">תראה לי מתכונים!</a>
+        </div>
+    </header>
+
+    <section class="recent-section">
+        <div class="container">
+            <h2>הצצות אחרונות מהסירים שלך 👀</h2>
+            <div id="recent-recipes-grid" class="recipes-grid">
+                </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">פיתוי תמים</h2>
+            <p class="section-subtitle">תנו לנו לפנק אתכם</p>
+            <div id="featured-recipes-grid" class="recipes-grid">
+                <div class="loading">טוען מנות מפתות...</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body-content">
+                </div>
+        </div>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>נשארתם רעבים?</h2>
+                <p>יש לכם הצעה למתכון מטורף שחובה להכין? רוצים לשתף אותנו בתוצאה שיצאה לכם? דברו איתנו!</p>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('ההודעה נשלחה בהצלחה! בתיאבון!');">
+                <div class="form-group">
+                    <input type="text" placeholder="השם שלכם" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="אימייל לחזרה" required>
+                </div>
+                <div class="form-group">
+                    <input type="textarea" placeholder="מה אתם רוצים לספר לנו?" rows="5" required>
+                </div>
+                <button type="submit" class="btn-secondary">שלח הודעה</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 בוא לאכול לי אותו | כל הזכויות שמורות לקיבה שלכם</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

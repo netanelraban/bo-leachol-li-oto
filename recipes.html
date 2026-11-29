@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בוא לאכול לי אותו | קטלוג מתכונים מטורף</title>
+    <link rel="stylesheet" href="css/recipes.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">בוא לאכול <span>לי אותו</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">דף הבית</a></li>
+                <li><a href="recipes.html" class="active">כל המתכונים</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="search-filter-section">
+        <div class="container">
+            <h1 class="page-title">מצאו את הביס המושלם</h1>
+
+            <div class="filter-wrapper">
+                <div class="search-box">
+                    <input type="text" id="search-input"
+                        placeholder="חפשו מתכון ספציפי באנגלית... (למשל: chicken, burger, pasta)">
+                    <button id="search-btn" class="btn-search">חפש</button>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 15px; font-weight: 700; color: #555;">סינון מהיר לפי
+                    קטגוריות מה-API:</div>
+
+                <div id="dynamic-categories" class="category-filters">
+                    <div style="color: #888; font-size: 14px;">טוען קטגוריות מהמטבח...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recipes-catalog">
+        <div class="container">
+            <div id="catalog-grid" class="recipes-grid">
+                <div class="loading">מדליקים את האש... טוען מתכונים</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body-content">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 בוא לאכול לי אותו | כל הזכויות שמורות לקיבה שלכם</p>
+    </footer>
+
+    <script src="js/recipes.js"></script>
+
+</body>
+
+</html>

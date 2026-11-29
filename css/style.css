@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Assistant', sans-serif;
+}
+
+:root {
+    --primary-color: #ff4d29;
+    --secondary-color: #1a1a1a;
+    --accent-color: #ffb100;
+    --bg-light: #f9f9f9;
+    --text-dark: #2d2d2d;
+    --text-light: #ffffff;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease-in-out;
+    --border-radius: 20px; /* תיקון: הוספת המשתנה החסר */
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* סרגל ניווט */
+.navbar {
+    background-color: var(--secondary-color);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* הירקרק/הירו של דף הבית */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1543353071-10c8ba85a904?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.hero-content h1 { font-size: 48px; font-weight: 800; margin-bottom: 20px; }
+.hero-content p { font-size: 20px; margin-bottom: 30px; }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 12px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 77, 41, 0.4);
+}
+
+.btn-primary:hover { background-color: var(--accent-color); transform: translateY(-3px); }
+
+/* --- עיצוב אזור צפיות אחרונות --- */
+.recent-section {
+    padding: 40px 0 20px 0;
+}
+
+.recent-section h2 {
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* עיצוב ייחודי לכרטיסיות קטנות יותר ברשימת הצפיות האחרונות */
+#recent-recipes-grid .recipe-card {
+    background: #ffffff;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f1f2f6;
+    transition: var(--transition);
+}
+
+#recent-recipes-grid .recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+#recent-recipes-grid .recipe-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px; /* תמונות מעט קומפקטיות יותר בצפיות אחרונות */
+}
+
+#recent-recipes-grid .recipe-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* גריד מנות כללי ורספונסיבי */
+.featured-section { padding: 40px 0 60px 0; }
+.section-title { font-size: 36px; text-align: center; font-weight: 800; }
+.section-subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.recipe-card {
+    background-color: var(--text-light);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.recipe-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+
+.recipe-img-wrapper { position: relative; height: 220px; }
+.recipe-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.recipe-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.recipe-info { padding: 25px; }
+.recipe-info h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.recipe-btn-view { color: var(--primary-color); font-weight: 700; font-size: 14px; }
+
+/* כפתור מועדפים מעל התמונה */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    cursor: pointer;
+    font-size: 22px;
+    transition: all 0.2s ease;
+    z-index: 5;
+}
+
+.favorite-btn:hover { transform: scale(1.1); }
+.favorite-btn.liked { background: #ffe0e0; }
+
+/* חלון המודאל המטורף (Modal) */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto; 
+    padding: 30px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    animation: slideDown 0.4s ease-out;
+    position: relative;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    color: #aaa;
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-modal:hover { color: var(--primary-color); }
+
+/* עיצוב פנים המודאל */
+.modal-header-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-title { font-size: 32px; font-weight: 800; margin-bottom: 5px; color: var(--secondary-color); }
+.modal-meta { color: #888; font-weight: 700; margin-bottom: 20px; display: flex; gap: 15px; }
+.modal-meta span { background: #eee; padding: 3px 12px; border-radius: 20px; font-size: 13px; }
+
+.modal-section-title { font-size: 22px; font-weight: 800; margin: 20px 0 10px 0; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 5px; }
+
+.ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    list-style: none;
+    background: #fdf6f4;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.ingredients-list li { font-size: 15px; font-weight: 600; }
+.ingredients-list li::before { content: "🍳 "; }
+
+.instructions-text { white-space: pre-line; font-size: 16px; color: #444; line-height: 1.8; }
+
+.modal-youtube-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background-color: #ff0000;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+.modal-youtube-btn:hover { background-color: #cc0000; transform: scale(1.05); }
+
+/* יצירת קשר */
+.contact-section { background-color: #f1f1f1; padding: 60px 0; }
+.contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.contact-info h2 { font-size: 40px; font-weight: 800; }
+.contact-form { background: white; padding: 30px; border-radius: 20px; box-shadow: var(--card-shadow); }
+.form-group { margin-bottom: 15px; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; outline: none; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); }
+.btn-secondary { background: var(--secondary-color); color: white; padding: 12px 30px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; }
+.btn-secondary:hover { background: var(--primary-color); }
+
+footer { background: var(--secondary-color); color: #888; text-align: center; padding: 25px; border-top: 3px solid var(--primary-color); }
+
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column; gap: 10px; }
+    .contact-container { grid-template-columns: 1fr; }
+}
+
+/* תצוגה אופקית מותאמת למסכים רחבים (עד 3 בכרטיסייה) */
+@media (min-width: 650px) {
+    #recent-recipes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 950px) {
+    #recent-recipes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

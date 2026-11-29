@@ -1,0 +1,435 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Assistant', sans-serif;
+}
+
+:root {
+    --primary-color: #ff4d29; /* כתום אש */
+    --secondary-color: #1a1a1a; /* שחור פחם */
+    --accent-color: #ffb100; /* צהוב חלמון */
+    --bg-light: #f9f9f9;
+    --text-dark: #2d2d2d;
+    --text-light: #ffffff;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease-in-out;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* סרגל ניווט */
+.navbar {
+    background-color: var(--secondary-color);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* סקשן חיפוש וסינונים */
+.search-filter-section {
+    padding: 50px 0 30px 0;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+.filter-wrapper {
+    background-color: var(--text-light);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 40px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    flex-grow: 1;
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: 2px solid #eeeeee;
+    font-size: 16px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+}
+
+.btn-search {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 35px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(255, 77, 41, 0.2);
+}
+
+.btn-search:hover {
+    background-color: var(--secondary-color);
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.filter-btn {
+    background-color: #f0f0f0;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+}
+
+/* גריד קטלוג המתכונים */
+.recipes-catalog {
+    padding-bottom: 60px;
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* כרטיסיית מתכון מטורפת */
+.recipe-card {
+    background-color: var(--text-light);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.recipe-card:hover img {
+    transform: scale(1.1);
+}
+
+.recipe-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.recipe-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.recipe-info h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 800;
+    color: var(--secondary-color);
+}
+
+.recipe-btn-view {
+    margin-top: auto;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* חלון מודאל (פופ-אפ) מעוצב */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto; 
+    padding: 35px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    animation: slideDown 0.4s ease-out;
+    position: relative;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    color: #aaa;
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-modal:hover { 
+    color: var(--primary-color); 
+}
+
+.modal-header-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-title { 
+    font-size: 34px; 
+    font-weight: 800; 
+    margin-bottom: 10px; 
+    color: var(--secondary-color); 
+}
+
+.modal-meta { 
+    color: #888; 
+    font-weight: 700; 
+    margin-bottom: 25px; 
+    display: flex; 
+    gap: 15px; 
+}
+
+.modal-meta span { 
+    background: #eee; 
+    padding: 4px 15px; 
+    border-radius: 20px; 
+    font-size: 13px; 
+}
+
+.modal-section-title { 
+    font-size: 24px; 
+    font-weight: 800; 
+    margin: 25px 0 15px 0; 
+    color: var(--primary-color); 
+    border-bottom: 2px solid #eee; 
+    padding-bottom: 5px; 
+}
+
+.ingredients-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    list-style: none;
+    background: #fdf6f4;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.ingredients-list li { 
+    font-size: 16px; 
+    font-weight: 600; 
+}
+
+.ingredients-list li::before { 
+    content: "🍳 "; 
+}
+
+.instructions-text { 
+    white-space: pre-line; 
+    font-size: 16px; 
+    color: #444; 
+    line-height: 1.8; 
+}
+
+.modal-youtube-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background-color: #ff0000;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+}
+
+.modal-youtube-btn:hover { 
+    background-color: #cc0000; 
+    transform: scale(1.05); 
+}
+
+/* אלמנטים של מערכת הטעינה */
+.loading, .no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 20px;
+    padding: 50px;
+    font-weight: 700;
+    color: #888;
+}
+
+/* פוטר */
+footer {
+    background-color: var(--secondary-color);
+    color: #888;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    border-top: 3px solid var(--primary-color);
+}
+
+/* רספונסיביות לנייד */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .page-title {
+        font-size: 32px;
+    }
+    .search-box {
+        flex-direction: column;
+    }
+    .btn-search {
+        padding: 15px;
+    }
+}
+
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    cursor: pointer;
+    font-size: 22px;
+    transition: all 0.2s ease;
+    z-index: 5;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1);
+}
+
+.favorite-btn.liked {
+    background: #ffe0e0;
+}
+
+.recipe-img-wrapper {
+    position: relative;
+}
